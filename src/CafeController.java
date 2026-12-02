@@ -37,7 +37,7 @@ public class CafeController
                 view.showMainMenu();
                 int choice;
                 try {
-                    choice = parseChoice(view.prompt("Choice: "), 0, 7);
+                    choice = parseChoice(view.prompt("Choice: "), 0, 6);
                 }
                 catch (IllegalArgumentException e) {
                     view.showError(e.getMessage());
@@ -63,9 +63,6 @@ public class CafeController
                     handleCounts();
                 }
                 else if (choice == 6) {
-                    handleWaiting();
-                }
-                else if (choice == 7) {
                     handleCancel();
                 }
             }
@@ -165,22 +162,12 @@ public class CafeController
 
 
     /**
-     * Shows the waiting and completed counts.
+     * Shows the waiting/completed counts and any waiting orders.
      */
     public void handleCounts() {
         view.showCounts(queue.waitingCount(), queue.completedCount());
-    }
-
-
-    /**
-     * Shows every waiting order in service order.
-     */
-    public void handleWaiting() {
         List<DrinkOrder> orders = queue.getWaiting();
-        if (orders.isEmpty()) {
-            view.showMessage("No orders waiting.");
-        }
-        else {
+        if (!orders.isEmpty()) {
             view.showOrderList("Waiting orders:", orders);
         }
     }

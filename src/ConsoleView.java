@@ -33,9 +33,8 @@ public class ConsoleView {
         System.out.println("  2 - See the next order");
         System.out.println("  3 - Complete the next order");
         System.out.println("  4 - See completed orders");
-        System.out.println("  5 - See waiting/completed counts");
-        System.out.println("  6 - See waiting orders");
-        System.out.println("  7 - Cancel an order");
+        System.out.println("  5 - See waiting orders & counts");
+        System.out.println("  6 - Cancel an order");
         System.out.println("  0 - Exit");
     }
 

@@ -84,7 +84,7 @@ class CafeControllerTest
     @Test
     void runHandlesMenuActionsAndExit() {
         OrderQueue queue = new OrderQueue();
-        String input = "1\nAnn\n2\nM\nn\n6\n2\n3\n4\n5\n0\n";
+        String input = "1\nAnn\n2\nM\nn\n5\n2\n3\n4\n5\n0\n";
         CafeController controller =
             new CafeController(queue, new ConsoleView(new Scanner(input)));
 
