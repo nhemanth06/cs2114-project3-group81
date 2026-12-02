@@ -37,7 +37,7 @@ public class CafeController
                 view.showMainMenu();
                 int choice;
                 try {
-                    choice = parseChoice(view.prompt("Choice: "), 0, 6);
+                    choice = parseChoice(view.prompt("Choice: "), 0, 7);
                 }
                 catch (IllegalArgumentException e) {
                     view.showError(e.getMessage());
@@ -64,6 +64,9 @@ public class CafeController
                 }
                 else if (choice == 6) {
                     handleWaiting();
+                }
+                else if (choice == 7) {
+                    handleCancel();
                 }
             }
         }
@@ -179,6 +182,25 @@ public class CafeController
         }
         else {
             view.showOrderList("Waiting orders:", orders);
+        }
+    }
+
+
+    /**
+     * Cancels a waiting order by customer name.
+     */
+    public void handleCancel() {
+        if (queue.isEmpty()) {
+            view.showMessage("No orders waiting.");
+            return;
+        }
+        String name = askName();
+        DrinkOrder cancelled = queue.cancelOrder(name);
+        if (cancelled == null) {
+            view.showMessage("No waiting order found for " + name + ".");
+        }
+        else {
+            view.showOrder("Cancelled", cancelled);
         }
     }
 

@@ -94,6 +94,41 @@ public class OrderQueue {
 
 
     /**
+     * Cancels the first waiting order matching the given customer name
+     * (case-insensitive) without marking it completed.
+     *
+     * @param name
+     *            the customer name to cancel
+     * @return the cancelled order, or null if no matching order is waiting
+     * @throws IllegalArgumentException
+     *             if name is null or blank
+     */
+    public DrinkOrder cancelOrder(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                "Customer name cannot be blank.");
+        }
+        String target = name.trim();
+        LinkedStack<DrinkOrder> holding = new LinkedStack<DrinkOrder>();
+        DrinkOrder removed = null;
+
+        while (!waiting.isEmpty()) {
+            DrinkOrder current = waiting.removeFront();
+            if (current.getCustName().equalsIgnoreCase(target)) {
+                removed = current;
+                break;
+            }
+            holding.push(current);
+        }
+
+        while (!holding.isEmpty()) {
+            waiting.addToFront(holding.pop());
+        }
+        return removed;
+    }
+
+
+    /**
      * Returns the next order without removing it.
      *
      * @return the order at the front of the line

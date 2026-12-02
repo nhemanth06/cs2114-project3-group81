@@ -262,4 +262,46 @@ class OrderQueueTest
         assertEquals(1, queue.completedCount());
         assertEquals(List.of(a), queue.getCompleted());
     }
+
+
+    // ---- cancelOrder ----
+
+    @Test
+    void cancelOrderRemovesMatchAndKeepsRemainingOrder() {
+        queue.enqueue(a);
+        queue.enqueue(b);
+        queue.enqueue(p);
+        queue.enqueue(p2);              // line: [p, p2, a, b]
+
+        assertEquals(a, queue.cancelOrder("Ann"));
+        assertEquals(List.of(p, p2, b), queue.getWaiting());
+        assertEquals(3, queue.waitingCount());
+        assertEquals(0, queue.completedCount());
+    }
+
+
+    @Test
+    void cancelOrderIgnoresCaseAndWhitespace() {
+        queue.enqueue(p);
+        queue.enqueue(a);
+        assertEquals(p, queue.cancelOrder("  pat  "));
+        assertEquals(List.of(a), queue.getWaiting());
+    }
+
+
+    @Test
+    void cancelOrderReturnsNullWhenNotFound() {
+        queue.enqueue(a);
+        assertNull(queue.cancelOrder("Zoe"));
+        assertEquals(List.of(a), queue.getWaiting());
+    }
+
+
+    @Test
+    void cancelOrderBlankOrNullThrows() {
+        assertThrows(IllegalArgumentException.class,
+            () -> queue.cancelOrder(null));
+        assertThrows(IllegalArgumentException.class,
+            () -> queue.cancelOrder("   "));
+    }
 }

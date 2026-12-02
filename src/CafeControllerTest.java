@@ -94,4 +94,32 @@ class CafeControllerTest
         assertEquals(1, queue.completedCount());
         assertEquals("Ann", queue.getCompleted().get(0).getCustName());
     }
+
+
+    @Test
+    void handleCancelRemovesMatchingOrder() {
+        OrderQueue queue = new OrderQueue();
+        queue.enqueue(new DrinkOrder("Ann", "Latte", "M", false));
+        queue.enqueue(new DrinkOrder("Pat", "Espresso", "S", true));
+        CafeController controller =
+            new CafeController(queue, new ConsoleView(new Scanner("ann\n")));
+
+        controller.handleCancel();
+
+        assertEquals(1, queue.waitingCount());
+        assertEquals(0, queue.completedCount());
+        assertEquals("Pat", queue.peek().getCustName());
+    }
+
+
+    @Test
+    void handleCancelWhenEmptyDoesNothing() {
+        OrderQueue queue = new OrderQueue();
+        CafeController controller =
+            new CafeController(queue, new ConsoleView(new Scanner("")));
+
+        controller.handleCancel();
+
+        assertTrue(queue.isEmpty());
+    }
 }
