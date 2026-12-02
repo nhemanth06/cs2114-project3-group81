@@ -1,10 +1,9 @@
 
-import java.util.*;
+import java.util.List;
+import java.util.Scanner;
 
 /**
- * Controller: runs the menu loop, turns the user's raw text into calls on the
- * model (OrderQueue and DrinkOrder), catches errors, and tells the view what
- * to show. It holds no order data of its own.
+ * View: handles console output and reads raw input lines from a Scanner.
  */
 public class ConsoleView {
 
@@ -35,6 +34,7 @@ public class ConsoleView {
         System.out.println("  3 - Complete the next order");
         System.out.println("  4 - See completed orders");
         System.out.println("  5 - See waiting/completed counts");
+        System.out.println("  6 - See waiting orders");
         System.out.println("  0 - Exit");
     }
 

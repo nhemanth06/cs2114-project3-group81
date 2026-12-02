@@ -22,12 +22,13 @@ public class DrinkOrder
 
     public DrinkOrder(String cn, String dn, String s, boolean p)
     {
+        String cleanSize = (s == null) ? null : s.trim().toUpperCase();
         checkName(cn);
         checkDrink(dn);
-        checkSize(s);
+        checkSize(cleanSize);
         custName = cn.trim();
         drinkName = dn;
-        size = s;
+        size = cleanSize;
         prior = p;
     }
 
