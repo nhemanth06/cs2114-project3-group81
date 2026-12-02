@@ -1,4 +1,6 @@
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.Scanner;
 import org.junit.jupiter.api.Test;
 
 
@@ -46,5 +48,50 @@ class CafeControllerTest
             () -> CafeController.parseChoice("7", 1, 6));
         assertThrows(IllegalArgumentException.class,
             () -> CafeController.parseChoice("-1", 0, 5));
+    }
+
+
+    @Test
+    void handleAddOrderAddsOrdersToQueue() {
+        OrderQueue queue = new OrderQueue();
+        String input = "Ann\n2\nM\nn\nPat\n5\ns\ny\n";
+        CafeController controller =
+            new CafeController(queue, new ConsoleView(new Scanner(input)));
+
+        controller.handleAddOrder();
+        controller.handleAddOrder();
+
+        assertEquals(2, queue.waitingCount());
+        assertEquals("Pat", queue.peek().getCustName());
+        assertTrue(queue.peek().getPriority());
+    }
+
+
+    @Test
+    void handleAddOrderRepromptsOnInvalidInput() {
+        OrderQueue queue = new OrderQueue();
+        String input = "\nAnn\n99\n2\nXL\nm\nmaybe\nn\n";
+        CafeController controller =
+            new CafeController(queue, new ConsoleView(new Scanner(input)));
+
+        controller.handleAddOrder();
+
+        assertEquals(1, queue.waitingCount());
+        assertEquals("Ann - M Latte", queue.peek().toString());
+    }
+
+
+    @Test
+    void runHandlesMenuActionsAndExit() {
+        OrderQueue queue = new OrderQueue();
+        String input = "1\nAnn\n2\nM\nn\n6\n2\n3\n4\n5\n0\n";
+        CafeController controller =
+            new CafeController(queue, new ConsoleView(new Scanner(input)));
+
+        controller.run();
+
+        assertEquals(0, queue.waitingCount());
+        assertEquals(1, queue.completedCount());
+        assertEquals("Ann", queue.getCompleted().get(0).getCustName());
     }
 }

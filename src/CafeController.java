@@ -2,6 +2,10 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 
+/**
+ * Controller: runs the menu loop, validates user input, and connects
+ * OrderQueue with ConsoleView.
+ */
 public class CafeController
 {
     private final OrderQueue queue;
@@ -33,7 +37,7 @@ public class CafeController
                 view.showMainMenu();
                 int choice;
                 try {
-                    choice = parseChoice(view.prompt("Choice: "), 0, 5);
+                    choice = parseChoice(view.prompt("Choice: "), 0, 6);
                 }
                 catch (IllegalArgumentException e) {
                     view.showError(e.getMessage());
@@ -57,6 +61,9 @@ public class CafeController
                 }
                 else if (choice == 5) {
                     handleCounts();
+                }
+                else if (choice == 6) {
+                    handleWaiting();
                 }
             }
         }
@@ -159,6 +166,20 @@ public class CafeController
      */
     public void handleCounts() {
         view.showCounts(queue.waitingCount(), queue.completedCount());
+    }
+
+
+    /**
+     * Shows every waiting order in service order.
+     */
+    public void handleWaiting() {
+        List<DrinkOrder> orders = queue.getWaiting();
+        if (orders.isEmpty()) {
+            view.showMessage("No orders waiting.");
+        }
+        else {
+            view.showOrderList("Waiting orders:", orders);
+        }
     }
 
     //~ Private Methods .......................................................
