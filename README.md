@@ -1,88 +1,56 @@
-Run Instructions: 
+# CS 2114 Project 3 - Cafe Order Queue (Final Build)
 
-To run the program, simply press the run button on the MainLoop.java file.
+A console-based cafe order system using a doubly linked deque and linked stack with clean Model-View-Controller separation.
 
+## Features Implemented
+- **MVP:** Add drink orders, peek at the next order, complete orders in service order, view completed orders, and view waiting/completed counts along with waiting orders.
+- **D4 Change Feature (Priority Ordering):** Priority orders are placed ahead of regular orders while keeping FIFO order within both priority and regular orders (`OrderQueue.addPriority`).
+- **Stretch Goal (Cancel Order by Name):** Customers can cancel a waiting order by name without disturbing the rest of the queue (`OrderQueue.cancelOrder`).
+- **Bad Input Handling:** Invalid menu numbers, blank or over-50-character names, invalid sizes, invalid `y/n` inputs, and empty-queue actions are caught and re-prompted without crashing.
 
-Reflection
+## How to Compile and Run (in Eclipse)
+- **Compile:** Open the project in Eclipse (**Project → Build Automatically** compiles `.java` files on save, or use **Project → Build All**).
+- **Run the program:** Right-click `MainLoop.java` → **Run As** → **Java Application**.
+- **Run all JUnit tests:** Right-click the `src` folder (or any `*Test.java` file: `CafeControllerTest`, `DLinkedDequeTest`, `LinkedStackTest`, `OrderQueueTest`) → **Run As** → **JUnit Test**.
 
-Several things changed from our first prototype.
-Most importantly, the core features of the MVP have been completed, which includes the following:
- - Adding orders to the queue in order of importance (Non-trivial as this utilizes both DLinkedDeque/Linkedstack data states)
- - Viewing the highest priority order
- - Viewing completed/waiting orders
- - Completing orders in accordance to their priorty
- - A complete list of completed orders
- 
+## Menu Commands
+- `1` - Add an order
+- `2` - See the next order
+- `3` - Complete the next order
+- `4` - See completed orders
+- `5` - See waiting orders & counts
+- `6` - Cancel an order by customer name
+- `0` - Exit
 
-Behind the scenes, this included the implementation of what was listed under what did not work in the previous prototype. Originally we had the MainLoop class essentially take care of every aspect of Model/View/Controller
-which had to be revised in accordance to the rubric. This ended up increasing the overall amount of tests & exceptions that needed to be caught and accounted for.
+## Final Attribution Table
 
-What doesn't work yet?
+<table>
+  <thead>
+    <tr>
+      <th>File / Class</th>
+      <th>Owner(s)</th>
+      <th>Contribution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>CafeController.java</code></td><td>Richard, Talal, Aidan</td><td>Initial MVC controller (Richard); updated menu options, combined counts/waiting, and <code>handleCancel</code> (Talal); menu review (Aidan)</td></tr>
+    <tr><td><code>CafeControllerTest.java</code></td><td>Richard, Talal</td><td><code>parseChoice</code> tests (Richard); <code>handleCancel</code> and menu-flow tests (Talal)</td></tr>
+    <tr><td><code>ConsoleView.java</code></td><td>Richard</td><td>Console menus, prompts, and formatted order output</td></tr>
+    <tr><td><code>Deque.java</code></td><td>Hemanth</td><td>Concrete doubly linked deque operations and <code>toList()</code> snapshot</td></tr>
+    <tr><td><code>DequeInterface.java</code></td><td>Hemanth, Aidan</td><td>Deque ADT interface</td></tr>
+    <tr><td><code>DLinkedDeque.java</code></td><td>Hemanth, Richard</td><td>Abstract doubly linked deque base class and <code>DLNode</code></td></tr>
+    <tr><td><code>DLinkedDequeTest.java</code></td><td>Richard, Aidan</td><td>JUnit tests for deque operations, edge cases, and <code>clear()</code></td></tr>
+    <tr><td><code>DrinkOrder.java</code></td><td>Hemanth, Richard</td><td>Order fields, formatting, and validation (<code>checkName</code>, <code>checkDrink</code>, <code>checkSize</code>)</td></tr>
+    <tr><td><code>EmptyQueueException.java</code></td><td>Richard</td><td>Custom runtime exception for empty queue operations</td></tr>
+    <tr><td><code>LinkedStack.java</code></td><td>Richard</td><td>Singly linked stack used by <code>OrderQueue</code></td></tr>
+    <tr><td><code>LinkedStackTest.java</code></td><td>Talal</td><td>JUnit tests for <code>push</code>, <code>pop</code>, <code>peek</code>, <code>clear</code>, and empty exceptions</td></tr>
+    <tr><td><code>MainLoop.java</code></td><td>Hemanth, Richard</td><td>Application entry point (<code>main</code>)</td></tr>
+    <tr><td><code>OrderQueue.java</code></td><td>Richard, Talal</td><td>Queue management and priority ordering (Richard); <code>cancelOrder</code> by name (Talal)</td></tr>
+    <tr><td><code>OrderQueueTest.java</code></td><td>Richard, Aidan, Talal</td><td>Queue and priority tests (Richard, Aidan); <code>cancelOrder</code> tests (Talal)</td></tr>
+    <tr><td><code>StackInterface.java</code></td><td>Richard</td><td>Stack ADT interface</td></tr>
+    <tr><td><code>README.md</code></td><td>Talal, everyone</td><td>Build/test instructions, attribution table, and GenAI note</td></tr>
+  </tbody>
+</table>
 
-Working and tested: All five MVP commands (add order, view next, complete next, view completed, view counts) run through CafeController without crashing. The bad-input cases from our scope are handled with an error message and a re-prompt: non-numeric or out-of-range menu choices, a blank name, a name over 50 characters, a drink number not on the menu, a size other than S/M/L, a priority answer other than y/n, and viewing or completing an order when the line is empty. All 40 JUnit tests (DLinkedDequeTest, OrderQueueTest, CafeControllerTest) pass.
-
-Not working or missing:
-
-- Waiting-time tracker (our D3 change feature) is not implemented yet. Drinks have no preparation times, OrderQueue does not calculate estimated waits, and there is no menu command to show them.
-
-- No JUnit tests for DrinkOrder. Its validation (checkName, checkDrink, checkSize) works in the console but is not covered by tests.
-
-- Rush-hour mode (stretch goal) has not been started - this feature may be dropped.
-
-
-Next Steps
-
-The next steps include polishing our current work and making sure that adding on to it is done in a correct and concise fashion. A major reflection would include the allocation of work; the allocation can be spread out in a better manner. Besides that, the group will begin to work on more interesting features, like seasonal menus, exporting completed order history to csv and cancelling an order by name instead of only being allowed to complete orders.
-
-If given the chance, the group will work towards a GUI during the week of the final deliverable.
-
-As for the projected attribution for each part, Richard & Hemanth will continue to write the classes/test classes which are to be reviewed by Talal and Aidan. The group as a collective will agree on which stretch goals can stil be implemented or dropped; based on this discussion, the work distribution will be decided there.
-
-Flash Demonstration
-Our demo will be relatively simple as there are not a plethora of features within this project.
-We plan to spend the first quater demonstrating bad input and the exceptions/re-prompting that guides the user in the correct direction. Most of the demonstration will be about the main purpose of the model. That is, adding and keeping track of orders in the correct manner (highest priority orders, the oldest priority, take highest priority in what gets completed first, Completing/cancelling orders, showing updtated deque information matches and reflects the intended logic, and demonstrating a that a log of completed orders for a shift can be exported to csv.
-
-Attribution for D4
-
-- Hemanth: Deque Implementation/Deque Test Class/OrderQueue
-
-- Richard: DrinkOrder class/MainLoop class/LinkedStack & LinkedStack interface/OrderQueue/DrinkOrder/CafeController
-
-- Talal: Attribution Table/OrderQueue/LinkedStack implementation
-
-- Aidan: README Review
-
-Projected Attribution for D5
-
-File / Class   ||  	Primary Owner(s)   ||  	Role & Contribution
-
-CafeController.java //	Talal, Aidan	 // Menu options and order-command handling
-
-CafeControllerTest.java //	Richard	//  Tests for controller inputs and menu flow
-
-ConsoleView.java //	Richard //	Menu display and order information output
-
-Deque.java  //	Hemanth //	Queue wrapper and snapshot methods
-
-DequeInterface.java //  Hemanth  // Interface provided or reviewed
-
-DLinkedDeque.java  //  Richard	 //  Doubly linked deque operations
-
-DLinkedDequeTest.java // 	Aidan	// JUnit tests for deque operations and edge cases
-
-DrinkOrder.java	// Richard // 	Order information and field validation
-
-EmptyQueueException.java	 //  Talal 	//  Exception class provided or reviewed
-
-MainLoop.java // 	Hemanth  //	 Main application entry point
-
-OrderQueue.java //	Richard  // 	Queue management and order sequencing
-
-OrderQueueTest.java 	//  Aidan	 // Tests for queue operations and order sequencing
-
-README.md // Talal, everyone // 	Reflection, next steps, and attribution documentation
-
-
-Group Gen AI Transcript:
-
-The group made moderate use of AI and also opted to use previous class material as a refrence when implementing deque/LinkedStack logic & syntax. What the group plans to do is utilize AI essentially the same way later in the project; mainly to cover weak aspects, ensure our tests have good coverage and overall strengthen the integrity of our code.
+## GenAI Usage Note (Since D4)
+Since D4, we used GenAI lightly as a review and testing helper after the team built the core MVC classes and queue logic, mainly to spot minor cleanup items, assist with drafting the cancel-order-by-name feature and extra JUnit tests, and organize this README. The team designed the menu flow, reviewed all changes, and tested everything in Eclipse.
