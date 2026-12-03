@@ -1,0 +1,40 @@
+Individual WriteUp [Richard Samson]
+
+What changed from the spec, and why?
+Things were either cleaned up or changed for the sake of conciceness.
+MainLoop was changed as it used to take care of console, view, and model all at once.
+Our priority logic was not within our original spec - it changed to what it is now in the sense that newest priority 
+is always completed first.
+
+What does "separation of concerns" mean to you after this project?
+Seperation fo concerns turned out to be an important aspect/style when it comes to coding.
+It ensures that things stay in a clean format and allows for changes to not alter
+several classes at a time.
+
+Where did keeping the model and view apart pay off?
+Keeping the model and view seperate allowed for less rist when making significant changes
+as well as making these changes a lot easier
+
+What did adding your D4 feature reveal about your design, and what would you draw differently if you started over?
+From our spec, we put the priority rule & logic within the deque itself. When we began
+to really flesh out the rule it was apparent that it belonged an order above.
+This allowed for the testing of the datastrucutres we used (deque and linked stack) to stay simple
+and easy to test.
+If we wree to start order, we would first need to add OrderQueue's existence to the
+system diagram. From there we would add detailed descriptinos of each drink as well
+as a projected wait time to complete each drink, further bridging the realistic
+aspect of the simulation.
+Finally, it would prove worth it to split class responsibilities more than we did.
+
+Where did MVC feel like overhead, and how did you handle it?
+Every message used to route through the controller which would include things like
+"No orders waiting"
+We handled this by keeping the methods within view extremeley simple. "showMessage"
+and "showError" displayed their coressponding string messages, ultimately making
+things simple and cheap.
+
+How did your approach to using GenAI shift across all three projects? (Draw on your GenAI notes from each deliverable.)
+Over the fall semester, I've learned to use GenAI in a more peer-review style in 
+a way that allows me to fully practice/utilize what I know with a reliable safety net.
+If I do use GenAI on any assignment where it is allowed, I keep my approach
+gym-centric in that I still need to experience failure but gudied with AI.
