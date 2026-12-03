@@ -1,0 +1,19 @@
+# Individual Writeup - Aidan
+
+1. 
+   The priority feature changed the most. Our first plan put every priority order at the very front, but then a new priority customer could skip people who were already waiting as priority. We fixed it so priority orders still line up in the order they came in. We also added an OrderQueue class to hold the waiting and completed lines, since our Deque was getting too much logic in it. We never built the waiting-time tracker or other stretch ideas because getting priority and bad input working took most of our time.
+
+2.
+   In Week 10 I mostly thought it just meant putting code in different files. Now I see it as each class having one job. OrderQueue handles the orders, ConsoleView handles printing, and CafeController connects the two. If I change what the screen says, I shouldn't have to touch the queue code.
+
+3. 
+   Testing. When I added the priority count, I could write JUnit tests that call OrderQueue directly without typing anything into the console. That made it quick to check that the count was right after adding and completing orders.
+
+4. 
+   It showed that the priority rule didn't really belong inside the Deque. Once it needed a stack to keep priority orders in the right order, it made more sense in its own class, which is how OrderQueue came about. If I started over, I would put OrderQueue in the diagram from the beginning and plan for features like wait times earlier.
+
+5. 
+   Small changes took more edits than expected. Adding the priority count to the counts screen meant changing the model, the view, and the controller just to print one more line. I handled it by keeping the counting in OrderQueue and only passing the number to the view to print.
+
+6. 
+   Maily used it a LOT in Project 1, then a little less in Project 2. In Project 3 I used it more near the end, mainly to help draft the slides and check our work against the rubric. It was good for getting a quick first draft, but it sometimes guessed at things it didn't know, so I had to check everything against our actual code.
