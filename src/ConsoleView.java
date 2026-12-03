@@ -105,8 +105,9 @@ public class ConsoleView {
      * @param completed
      *            number of completed orders
      */
-    public void showCounts(int waiting, int completed) {
+    public void showCounts(int waiting, int completed, int priority) {
         System.out.println("Waiting: " + waiting);
+        System.out.println("Priority waiting: " + priority);
         System.out.println("Completed: " + completed);
     }
 

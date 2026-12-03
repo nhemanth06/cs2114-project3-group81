@@ -154,6 +154,19 @@ public class OrderQueue {
     public int waitingCount() {
         return waiting.size();
     }
+    
+    /**
+     * @return the number of waiting orders that are priority orders
+     */
+    public int priorityCount() {
+        int count = 0;
+        for (DrinkOrder order : getWaiting()) {
+            if (order.getPriority()) {
+                count++;
+            }
+        }
+        return count;
+    }
 
 
     /**

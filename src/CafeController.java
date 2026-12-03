@@ -165,7 +165,8 @@ public class CafeController
      * Shows the waiting/completed counts and any waiting orders.
      */
     public void handleCounts() {
-        view.showCounts(queue.waitingCount(), queue.completedCount());
+        view.showCounts(queue.waitingCount(), queue.completedCount(),
+            queue.priorityCount());
         List<DrinkOrder> orders = queue.getWaiting();
         if (!orders.isEmpty()) {
             view.showOrderList("Waiting orders:", orders);

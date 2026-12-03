@@ -304,4 +304,28 @@ class OrderQueueTest
         assertThrows(IllegalArgumentException.class,
             () -> queue.cancelOrder("   "));
     }
+    
+    @Test
+    void priorityCountEmptyQueueIsZero() {
+        assertEquals(0, queue.priorityCount());
+    }
+
+
+    @Test
+    void priorityCountCountsOnlyPriorityOrders() {
+        queue.enqueue(a);
+        queue.enqueue(p);
+        queue.enqueue(p2);
+        assertEquals(2, queue.priorityCount());
+    }
+
+
+    @Test
+    void priorityCountDropsAfterServingPriorityOrder() {
+        queue.enqueue(a);
+        queue.enqueue(p);
+        queue.dequeue();
+        assertEquals(0, queue.priorityCount());
+        assertEquals(1, queue.waitingCount());
+    }
 }
